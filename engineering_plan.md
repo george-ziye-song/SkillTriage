@@ -17,7 +17,7 @@ v1，2026-09-10。前提：entry_point_discussion.md 的 2.1（regression predic
 
 **决策**：SkillOpt 当循环基座 + AHE 的 manifest 当预测协议 + rethinkskill 当协议参照与备胎 + HarnessLens 当 baseline。对外的说法因此很硬：edits 由领域最强的优化器产生，预测协议与 AHE 严格对齐，实验设计遵循 HKUST 的受控范式——三个上游全是官方代码。
 
-**留一手**：Phase 0 第一周做一次试装对比（SkillOpt 和 rethinkskill 各给 1–2 天，谁先在 OfficeQA 上跑通谁当基座）。微软 repo 有 Azure 依赖的风险，止损线 2 天。
+**留一手**：开工先做试装对比——SkillOpt 和 rethinkskill 两边同时装（两个人或两个终端并行），谁先跑通 LiveMath 谁当基座。微软 repo 有 Azure 依赖的风险，卡住即切，不恋战。
 
 ---
 
@@ -81,7 +81,7 @@ v1，2026-09-10。前提：entry_point_discussion.md 的 2.1（regression predic
 
 ---
 
-## 2. 数据 schema（第一周就定死——这些格式就是"占坑"的实体）
+## 2. 数据 schema（开工第一件事就定死——这些格式就是"占坑"的实体）
 
 ```jsonc
 // edit_manifest.json —— 每个 edit 一条，字段对齐 AHE
@@ -107,54 +107,54 @@ v1，2026-09-10。前提：entry_point_discussion.md 的 2.1（regression predic
 
 ## 3. 分阶段任务分解
 
-原来实验的"五步"在这里展开成四个 Phase。每个 Phase 给任务、产出、算力、go/no-go。
+原来实验的"五步"在这里展开成四个 Phase。Phase 只表示**依赖顺序**（后一阶段吃前一阶段的产出），不代表时间安排；每个 Phase 内标出能并行的任务，尽快压缩。
 
-### Phase 0（第 1–2 周）：最小闭环 + H0 + L0
+### Phase 0：最小闭环 + H0 + L0
 
-| # | 任务 | 时间 |
+| # | 任务 | 并行性 |
 |---|---|---|
-| 0.1 | vLLM 部署 Qwen3.5-4B/9B，开 OpenAI-compatible endpoint（基座零改动接入） | 0.5 天 |
-| 0.2 | 基座试装：SkillOpt 跑通 LiveMath（先测 Qwen3.5-4B 的 base pass rate，<15% 则换 9B 或改 ALFWorld 起步）；2 天卡住换 rethinkskill | 2–4 天 |
-| 0.3 | M1 TraceLogger + splits 定死 + manifest schema 定稿 | 1 天 |
-| 0.4 | 最小进化 run：evolve split 上 10–15 个 edit（accepted/rejected 候选都留），每个 edit 前后对 heldout 做 k=8 重跑 | 3–4 天 |
-| 0.5 | M5 打标，出两个数字：**H0**（k=2 flip 里 noise flip 占比）和 **L0**（editor 自报预测对 true regression 的 precision/recall） | 2 天 |
+| 0.1 | vLLM 部署 Qwen3.5-4B/9B，开 OpenAI-compatible endpoint（基座零改动接入） | 与 0.2、0.3 并行 |
+| 0.2 | 基座试装：SkillOpt 跑通 LiveMath（先测 Qwen3.5-4B 的 base pass rate，<15% 则换 9B 或改 ALFWorld 起步）；卡住即切 rethinkskill，两边可同时装 | 与 0.1、0.3 并行 |
+| 0.3 | M1 TraceLogger + splits 定死 + manifest schema 定稿 | 纯写代码/文档，与 0.1、0.2 并行 |
+| 0.4 | 最小进化 run：evolve split 上 10–15 个 edit（accepted/rejected 候选都留），每个 edit 前后对 heldout 做 k=8 重跑 | 依赖 0.1–0.3 |
+| 0.5 | M5 打标，出两个数字：**H0**（k=2 flip 里 noise flip 占比）和 **L0**（editor 自报预测对 true break 的 precision/recall） | 依赖 0.4；打标脚本可提前写好 |
 
-算力估算：15 edits × 约 120 题 × 8 rollouts（after 侧逐 edit，before 侧按 parent 共享）≈ 1.5–2 万次生成，LiveMath 单轮生成很短，8 卡 vLLM 纯推理不到 1 天。
+算力量级：15 edits × 约 120 题 × 8 rollouts（after 侧逐 edit，before 侧按 parent 共享）≈ 1.5–2 万次生成，LiveMath 单轮生成很短，8 卡 vLLM 压力很小。
 
 **go/no-go**：管线稳定；edits 有真实效应（true fix 与 true regression 都存在，各 ≥10 个）；L0 复现 blindness。若 true regression 几乎不出现 → 换 SpreadsheetBench（skill 效应最大 +32~38）或放宽 edit 幅度再试一轮；仍无 → 这个 testbed 里现象不存在，回到选题讨论。这是诚实的 kill 条件。
 
-### Phase 1（第 3–5 周）：information ladder L1–L3 —— method 主件在此定型
+### Phase 1：information ladder L1–L3 —— method 主件在此定型
 
-| # | 任务 | 时间 |
+| # | 任务 | 并行性 |
 |---|---|---|
-| 1.1 | M2 DependencyIndexer 上线；"用到 skill"两种判定（注入即算 vs 轨迹引用才算）做校准小实验：抽 30 个 (edit, task) 做反事实消融——把 skill 删掉重跑，看哪种判定更接近真依赖。协议可直接借 SkillAudit (2606.14239) 的 paired trajectory auditing（同任务带/不带 skill 对跑）并引用之 | 3 天 |
-| 1.2 | edits 扩量到 ~100：进化自然攒 + 对同一库状态批量采 optimizer 的候选 edits（便宜且合法——我们测的是预测能力，不是进化质量） | 1 周 |
-| 1.3 | L1/L2/L3 预测采集：同一 edit、同一 predictor、只换上下文；每条件采 3 次平均，压预测方差 | 2 天 |
-| 1.4 | 中期分析：生死格（L1−L0 的 recall 增量）+ 规模平坦性（editor 换 4B/9B/gpt-oss-120b 各测 L0/L1） | 3 天 |
+| 1.1 | M2 DependencyIndexer 上线；"用到 skill"两种判定（注入即算 vs 轨迹引用才算）做校准小实验：抽 30 个 (edit, task) 做反事实消融——把 skill 删掉重跑，看哪种判定更接近真依赖。协议可直接借 SkillAudit (2606.14239) 的 paired trajectory auditing（同任务带/不带 skill 对跑）并引用之 | 与 1.2 并行 |
+| 1.2 | edits 扩量到 ~100：进化自然攒 + 对同一库状态批量采 optimizer 的候选 edits（便宜且合法——我们测的是预测能力，不是进化质量） | 与 1.1 并行，GPU 常驻任务 |
+| 1.3 | L1/L2/L3 预测采集：同一 edit、同一 predictor、只换上下文；每条件采 3 次平均，压预测方差 | 依赖 1.1；可对已完成的 edit 边扩量边采 |
+| 1.4 | 中期分析：生死格（L1−L0 的 recall 增量）+ 规模平坦性（editor 换 4B/9B/gpt-oss-120b 各测 L0/L1） | 依赖 1.3，分析脚本提前写 |
 
 **go/no-go**：任一 L 级显著抬升 recall → Phase 2 做训练版；全平 → 转 H3 叙事，Phase 2 改为上限量化（oracle 信息递减实验 + 挂 2609.08175 的理论）。
 
-### Phase 2（第 6–8 周）：L4 trained predictor + conformal
+### Phase 2：L4 trained predictor + conformal
 
-| # | 任务 | 时间 |
+| # | 任务 | 并行性 |
 |---|---|---|
-| 2.1 | 标签集构建：~100 edits × heldout → (edit, task, label)；true regression 稀少 → 正例全保、负例按风险分层采样 | 2 天 |
-| 2.2 | 9B SFT（LoRA 起步；输入 = L1/L2 证据 + 任务描述，输出风险分）；对照 = prompted-with-L1L2；指标 AUC、recall@m | 1 周（训练本身数小时） |
-| 2.3 | split-conformal 校准：控 FNR（true regression 落入风险集合覆盖率 ≥90%），报告集合大小-覆盖率曲线 | 2 天 |
+| 2.1 | 标签集构建：~100 edits × heldout → (edit, task, label)；true break 稀少 → 正例全保、负例按风险分层采样 | 依赖 Phase 1 的标签，脚本可提前写 |
+| 2.2 | 9B SFT（LoRA 起步；输入 = L1/L2 证据 + 任务描述，输出风险分）；对照 = prompted-with-L1L2；指标 AUC、recall@m；训练本身只需数小时 | 依赖 2.1 |
+| 2.3 | split-conformal 校准：控 FNR（true break 落入风险集合覆盖率 ≥90%），报告集合大小-覆盖率曲线 | 纯统计后处理，依赖 2.2 |
 
 **go/no-go**：trained ≥ prompted 才把训练版装进 pipeline，否则用 prompted 版继续。
 
-### Phase 3（第 9–10 周）：gate 对照 + 写作
+### Phase 3：gate 对照 + 写作
 
-| # | 任务 | 时间 |
+| # | 任务 | 并行性 |
 |---|---|---|
-| 3.1 | **离线重放对比**（省钱关键）：full rerun / random-m / HarnessLens 式 / ours 四种 gate 策略，在已收集的 (edit, labels) 数据上离线模拟 cost-coverage 曲线——零新增 rollout | 2 天 |
-| 3.2 | 在线闭环验证：predictor-gated evolution vs 总分 gate，2 seeds × 1 benchmark，看单调性和最终分（Phase 3 唯一的大跑量） | 1 周 |
-| 3.3 | 写作：理想 abstract 已有，核心表格由 Analysis 自动生成 | 持续 |
+| 3.1 | **离线重放对比**（省钱关键）：full rerun / random-m / HarnessLens 式 / ours 四种 gate 策略，在已收集的 (edit, labels) 数据上离线模拟 cost-coverage 曲线——零新增 rollout | 标签齐了随时可跑，不必等 Phase 2 全完 |
+| 3.2 | 在线闭环验证：predictor-gated evolution vs 总分 gate，2 seeds × 1 benchmark，看单调性和最终分（全计划唯一的大跑量） | 依赖 Phase 2 的 predictor |
+| 3.3 | 写作：理想 abstract 已有，核心表格由 Analysis 自动生成 | 与一切并行，从 Phase 0 起就写 |
 
-**总时程约 10 周，含缓冲 3 个月**——正好卡在竞争窗口内。
+关键路径提示：全计划的硬依赖链只有一条——**基座跑通 → 攒 edits+重跑标签 → 训 predictor → 在线闭环**；其余所有任务都挂在这条链的旁边，随时并行。压进度就是压这条链，GPU 不空转的判据：链上永远有任务在跑。
 
-里程碑决策点：Phase 0 结束后，可把"测量协议 + H0 初步数字"写成 4 页 tech note 挂 arXiv 占坑（防复旦系抢发；代价是暴露方向）——需要你和导师拍板。
+里程碑决策点：Phase 0 出数后，可把"测量协议 + H0 初步数字"写成 4 页 tech note 挂 arXiv 占坑（防复旦系抢发；代价是暴露方向）——需要你和导师拍板。
 
 ---
 
@@ -218,6 +218,6 @@ Serving：vLLM 起 OpenAI-compatible endpoint（SkillOpt README 确认自带 `op
 
 省钱点：**同一 parent 状态下的所有候选 edit 共享同一份 before 侧 pass rate**——before 每个 parent 只跑一次，只有 after 侧逐 edit 跑，重跑成本近乎减半。
 
-- LiveMath：held-out 约 100–150 题（实际按数据集定）× 8 ≈ 1 千次单轮生成/侧；100 个 edit 的 after 侧 ≈ 10 万次生成，4B/9B 上 vLLM 一两天。
+- LiveMath：held-out 约 100–150 题（实际按数据集定）× 8 ≈ 1 千次单轮生成/侧；100 个 edit 的 after 侧 ≈ 10 万次生成，4B/9B 的 vLLM 吞吐轻松覆盖。
 - ALFWorld：标准 unseen 集 134 局，取 100 局 × 8 × 约 15 步 ≈ 1.2 万步生成/侧——较重，Phase 1 起只对高风险子集全跑（正好就是定向验证的动机本身）。
 - SpreadsheetBench：单题多步文件操作，中等；判分脚本本地跑。
