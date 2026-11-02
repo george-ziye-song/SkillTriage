@@ -1,0 +1,7 @@
+#!/bin/bash
+# §一.4:SearchQA 两条链终点 + init 在 test 1400 × k=8(k 外层交错),4B :8102
+cd /remote-home/ziyesong/SkillTriage; SB=$PWD/runs/repo_sandbox
+until curl -s --noproxy '*' --max-time 3 http://127.0.0.1:8102/v1/models 2>/dev/null | grep -q Qwen; do sleep 15; done
+export TARGET_QWEN_CHAT_BASE_URL=http://127.0.0.1:8102/v1 QWEN_CHAT_API_KEY=dummy TARGET_QWEN_CHAT_TEMPERATURE=0.7 no_proxy=127.0.0.1,localhost NO_PROXY=127.0.0.1,localhost
+OPTS="model.optimizer_backend=qwen_chat model.target_backend=qwen_chat model.optimizer=Qwen/Qwen3.5-9B model.target=Qwen/Qwen3.5-4B model.qwen_chat_thinking_mode=disabled model.target_qwen_chat_thinking_mode=disabled model.optimizer_qwen_chat_thinking_mode=disabled env.split_mode=split_dir env.split_dir=$PWD/runs/searchqa_split_official"
+for k in 1 2 3 4 5 6 7 8; do for sk in init:$SB/skillopt/envs/searchqa/skills/initial.md A1_end:$PWD/runs/x16/evolve_SQ_A1/skills/skill_v0040.md B1_end:$PWD/runs/x16/evolve_SQ_B1/skills/skill_v0040.md; do n=${sk%%:*}; f=${sk#*:}; OUT=$PWD/runs/rerun_sq/sq_${n}_full/k$k; [ -f $OUT/eval_summary.json ] && continue; venv/bin/python $SB/scripts/eval_only.py --config $SB/configs/searchqa/default.yaml --skill $f --split test --cfg-options $OPTS env.out_root=$OUT > runs/logs/p16_sq_${n}_k$k.log 2>&1; echo "[$(date '+%H:%M:%S')] $n k$k $(python3 -c "import json;print(json.load(open('$OUT/eval_summary.json'))['hard'])" 2>/dev/null)"; done; done; echo "P16_SQ_ENDPOINTS_DONE"

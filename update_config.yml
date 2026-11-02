@@ -1,0 +1,1 @@
+LEFT(K47,2)&"/"&MID(K47,4,2)&"/"&TEXT(TODAY(),"yy")&MID(K47,FIND(" ",K47,1))

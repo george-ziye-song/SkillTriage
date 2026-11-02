@@ -1,0 +1,257 @@
+# Pattern list for highlight macro
+# You can use this file to define search patterns in VBA/Excel macro
+# Total patterns found: 253
+
+1. Led,jumped beautifuly,kikd,too good
+2. Slw,8th,imp wd 600,game finish
+3. 10th ot,imp,closer cn,strong finish
+4. 3rd ot,loomed wd cn,fght,tried hard
+5. 3rd 3w opn,led 900,kikd cn,tough
+6. Trailed,cruising,chl 600,ran away
+7. 5th 3w opn,led 5w cn,kept giving
+8. 3bk inr,imp 1200,led 600,too strong
+9. 6th otr,loomed wider cn,no finish
+10. 3bk inr,und pres cn,no danger
+11. Hndy,2nd otr 1200 to cn,chl,battled
+12. Akw,rcvrd,disp pace 1200,tried hard
+13. 6th otr,out und pres cnr,no dash
+14. 6th otr,wdr cnr,out,game finish
+15. 8th 3w cvr,bmp,tite,out 400,ran on
+16. 5th otr,chal wdr cnr,btld on well
+17. 7th otr,imp wd 600,closed well
+18. 4th otr,out 400,closed well late
+19. 6th otr,und pres 400,faded out
+20. 2nd, battling turn, faded
+21. Rear, bck tn, no finish
+22. 5th, 3rd tn, fought
+23. 2nd otr, there tn, bttld
+24. 5th, up turn, would not lie down
+25. Slow,4th outr,led wdr tn,tkld, tuff
+26. 3rd otr,midf und rd cn,no danger
+27. Akw,trld,und ride 600,faded,grnd?
+28. Akw,10th 3w cv,out wdr cn,no fin
+29. Hndy,4th otr 1400 to 600,faded away
+30. 2nd outr, ed cnr,hdd 150, btld well
+31. Hndy inr,3bk inr 900,out,game fin
+32. 9th otr,8th wdr cn,closed gamely
+33. 7th 3w cv,out middle cn,btld,no das
+34. Slow,13th otr,never in hunt
+35. 7th 3w cv,wdr cn,ran on strongly
+36. 3rd 3w opn to 400,btld,tuff run
+37. 5th otr,loomed 4w cnr,fought well
+38. 5th otr,drifted,back cnr,no dash
+39. 3rd 3w opn,chal 600,fadd,lost plate
+40. Trld,carted bk,last 600,game fin
+41. 4th otr,easd 850,chl,kikd,cght late
+42. Dist 5th otr to 500,wdr,made grnd
+43. 2nd otr to 400,kikd 350,dominant
+44. 14th,clr last 600,gd fin,tite late
+45. Akw,7th otr,und pres 500,faded out
+46. Hndy,3rd otr 1200,chal cnr,btld on
+47. Trailed,out,chal 4w 400,no extra
+48. 3bk inr,wdr tn,btld on well
+49. 2nd in clr, took ovr tn, strong
+50. wide,6th otr 1000,wide tn,no threat
+51. Awkd,mid field cvr,out trn,chased
+52. 5th, tght 300m, led, nabbed
+53. Handy,wd trn,led,hdd 200,v game
+54. Out well,stld 9th otr,imp cnr,strg
+55. 9th otr to cn,out,urged,no danger
+56. 6th ot,cut cn,drove,led 100,nice
+57. Trailed to 600,out cn,no danger
+58. Akw,7th otr,wdr cn,out,no finish
+59. 7th otr,kn,wdr cn,powerful finish
+60. Crw,14th otr to 400,weved,big fin
+61. Easd,11th otr,cut cn,out,ran on inr
+62. 7th 3w opn,wdst cn,led 150,strong
+63. Trailed to cn,out,urged,no dash
+64. 5bk inr,wdr cn,out,strong finish
+65. Slow,3bk inr,trld 800,cut cn,tried
+66. 7th otr,back inr cn,no danger
+67. 11th wd cv,imp,ld wd cn,raced clr
+68. 7th otr,imp wd 500,no danger
+69. 3bk inr,wdr 400,out cn,pressed on
+70. Akw,9th otr,wdr cn,out,solid bid wd
+71. 4th otr to 600,und ride,faded away
+72. 8th otr,wdr cnr,out 300,no finish
+73. Trailed to cnr,out,battled away
+74. 6th otr to 400,out,btld,no dash
+75. Trailed,tite to 200,out,drove late
+76. Led erly,tkld 400,kept lifting,game
+77. Slow,11th,cut cn,hmp 250,ran on inr
+78. 3bk inr to cn,out,game finish inr
+79. Slow,4th inr,out cn,ran on gamely
+80. Akw,11th otr,wdr cn,flew,up line
+81. Akw,7th inr,out wdr cn,gd fin,tite
+82. 9th otr to cn,out,solid finish
+83. Wd,4th otr 1500,chal 400,tried hard
+84. Led,jostld 600,hdd cn,tried hard
+85. 4th 3w opn,chal cn,fght,tried hard
+86. 7th otr,wdr cn,out,loomed 200,fght
+87. 2nd otr on pace,ld wdr cn,fght well
+88. 3rd otr to cn,fght,lifted last 100m
+89. Trailed to cn,out,fought on gamely
+90. Cght 4w erly,5th ot 800,hld up,ulky
+91. 2nd otr on pace to cn,urged,faded
+92. Slow,9th inr,cut cn,out,made ground
+93. 3bk inr,5th ot,kn,out,hmp 250,faded
+94. Easd,9th otr,widest cn,made ground
+95. Trld,out 350,urged,ld 200,too good
+96. 2nd otr to cnr,chased hard in vain
+97. 2nd otr to cnr,chal,just battled
+98. 9th 3w cvr,loomed wd 400,no finish
+99. Hmp,slow,13th inr,out 250,big fin
+100. Akw,led till 400,hdd 200,fght well
+101. Sped to lead,tkld 400,kept finding
+102. 3 wide on lead,led 250,too strong
+103. Trailed,
+104. 5th otr,3w cn,urged,chl,too strong
+105. Trailed,faded away,no go ground
+106. 2nd otr to cn,chal,led,hdd 200,btld
+107. Slow,11th otr to cn,out,no danger
+108. Bmp,hndy,led 1200 to 300,faded out
+109. 4bk inr,out inr 300,big fin rails
+110. Hndy wd,easd,9th 3w cv 700,faded
+111. Hmp,13th ot,out 200,charged late
+112. 2nd otr,chal 3w cn,pressed on
+113. 3bk inr,wdr cn,out,drove,led,strong
+114. 4th 3w opn to cn,chal 300,raced clr
+115. Wd,14th 800,wide cn,big finish wd
+116. Crw,8th 3w cv,out 400,urged,no fin
+117. 2nd otr,out,urged 200,strong late
+118. 4th otr,6th 600,bk cn,out,gd fin
+119. 4th otr,out 3w cn,pressed on well
+120. 3rd 3w opn,bk wdr 400,no danger
+121. Trld to 400,out,led 50,bombed late
+122. Cght wd,2nd ot 900,fght,strong late
+123. Soon led,tkld cn,fght,headed 100m
+124. Akw,6th 3w cv,wdr cn,urged,no dash
+125. Akw,slw,5th ot,wdr cn,urged,btld
+126. 5th otr,out,bmp wdr 400,battled on
+127. 2nd otr,chal 400,urged,faded 200m
+128. 2nd otr to cn,kep comin,lifted late
+129. 2nd otr,akw wdr cn,fght on well
+130. Trailed till 800,urged,faded away
+131. 7th 3w cv,out wdr cn,no danger
+132. Akw,led 1200 to cn,kikd,too strong
+133. Hndy,trld 800,out 400,btld,no dash
+134. 2nd otr,wdr cn,chl,led,kept findin
+135. Strait to ld,kikd hard,hdd 200,fght
+136. Easd,9th,imp wd,chl,too strong late
+137. Akw,easd,11th otr,imp wd,no finish
+138. 10th otr,wdr 400,out,ran on okay
+139. 4bk inr to cn,tite from 200m
+140. Lost 5 lengths,11th,beat stragglers
+141. 6th otr,cut cn,out,strong fin inr
+142. 3bk inr to cn,out 300,solid bid
+143. 9th otr,imp wd 600,big finish wide
+144. Led,trld 1200,kn,cut cn,out,btld
+145. Soon ld,trld 800,out 300,drove hard
+146. Slow,5bk inr to 400,closed gamely
+147. 2nd otr to cn,battled on gamely
+148. 4bk inr,wdr cn,out,closed gamely
+149. 11th 3w opn,faded out,tuff run
+150. 11th otr,up wide cnr,big finish
+151. 12th 3w cvr,imp wd 600,big finish
+152. 12th otr to cnr,never in hunt
+153. Trld,hld up 300 to 100,btld on
+154. Wd,5th 4w 800,chl 4w 400,kpt givin
+155. Wd,easd,10th 3w 600,big fin wide
+156. Mid fld cvr,no danger
+157. Wd,8th 3w opn,
+158. 7th 3w cv,wdr cn,urged,no dash
+159. Easd,14th otr,out,never in hunt
+160. 3rd ot,chal 3w 800,fght gamely
+161. 4th otr,3w cn,kikd,led 200,strong
+162. 3bk inr to cn,out,no danger
+163. Wd,8th 3w cv 800,wdr cn,strong fin
+164. Trailed,ld ot cn,kept findin,nice
+165. Wrkd,4th otr 1000,drove hard late
+166. 7th otr,wdr cn,out,pressed on
+167. Wd,3rd 3w opn 1000,faded,tuff run
+168. 8th otr,out wdr cn,strong fin,close
+169. 8th otr,clsr cn,2nd 200,fght on
+170. 9th otr,wide cn,out,strong finish
+171. 4th otr,wdr cn,urged,no extra
+172. 6th 3w opn,bmp cnr,out,btld on
+173. 4bk inr,out wdr cnr,out,btld away
+174. 2nd otr to cnr,chal,battled away
+175. Cght wd,8th 4w 800,5th cnr,game fin
+176. 2nd otr to cnr,out,just battled
+177. Hndy,kn,disp pace 800,
+178. Wd,th 4w opn 700,faded,tough run
+179. Wd,3rd 4w opn,faded out,tough run
+180. 5th otr,out und rd cn,no danger
+181. 6th otr to cn,out,pressed on well
+182. Disp pace 1400 to cn,lifted,class
+183. Wrkd,2nd 1000,chl,kikd cn,too good
+184. 5th otr to cn,out 300,chal,strong
+185. Strait to lead,tkld cn,fought 200m
+186. 8th otr,wdr cn,beat stragglers
+187. Akw,12th inr,out,vet problem
+188. 8th otr,out wdr cnr,big fin late
+189. Trailed to cnr,out,pressed on
+190. Disp pace,led 800,hdd 200,fought
+191. Slow,9th,wdr cn,out,closed well wd
+192. 6th ot,bk 600,tite cn,ran on gamely
+193. 8th otr,wdr cn,out,strong fin late
+194. Trld to 400,tite,out,game fin inr
+195. 7th 3w opn,wider cn,game finish
+196. 9th otr to cn,out,ran on strongly
+197. Trailed till cn,out,no danger
+198. 11th 3w cv,wdr cn,out,ran on okay
+199. 6th otr,out cn,easd 250,smart late
+200. 6th otr,back cn,out,solid finish
+201. 5th 3w opn to 600,und pres,tuff run
+202. Soon led,hdd 350,battled on
+203. Ld,tkn on to 400,hdd 150,brave efrt
+204. 7th 3w opn,wdr cn,btld,tough run
+205. Hndy,3rd otr 800,out,smart late fin
+206. 7th otr,out wdr cnr,no danger
+207. 6th 3w cvr,out cnr,ran on strongly
+208. Sadl shftd ,4th 4w opn,led,forgive
+209. Akw,trailed to cnr,out,no danger
+210. Akw,7th otr,back cn,ran on,had more
+211. Trailed to cn,out,fght on well inr
+212. 8th otr,imp wd,out cn,no danger
+213. 7th otr,wdr cn,blokd,late fin,stiff
+214. Lost irons,3w,7th otr,chl 200,nice
+215. 2nd otr,kn,to cn,chal,no extra
+216. Led,4th otr 800,hld up,late,ulky
+217. 5th otr,kn,tite cn,loomed 250,btld
+218. 2nd otr to cn,chl,led 200,fght hard
+219. Disp pace,2nd 800 to cn,tite,btld
+220. 4th 3w opn,3rd 3w cn,btld,tough run
+221. Trld,out cnr,ld 350,tkld,too strong
+222. 3rd 3w opn,2nd otr 600,tried hard
+223. 4th 3w opn,4w cnr,kpt givin,misd
+224. Opn on pace,wdr cnr,fought,3rd 3w
+225. Slow,7th otr,out,ran on gamely
+226. 6th otr,wdr cn,tite,gd work late
+227. 6th otr,chl widest cn,btld gamely
+228. 5th 3w opn till cn,faded,tough run
+229. 9th 3w opn to cn,ran on strongly
+230. 12th ot,tite 450 to 250,gd late fin
+231. 9th 3w cv,out wide cn,game finish
+232. Trld to 600,tite cn,out,no danger
+233. 10th 3w cv,out 7w cn,no danger
+234. Easd,11th,clsr wd,big fin,got bob
+235. 10th inr,imp,trld cn,out,battled on
+236. 5th otr,4w cn,out,urged,battled on
+237. Very slow,dist 10th inr,made ground
+238. Akw,slow,11th inr,flew home inner
+239. 9th otr,widest cn,out,charged late
+240. 8th otr,out widest cn,no danger
+241. 6th otr,cut cn,tite,game finish inr
+242. 3bk inr,out rails 400,battled on
+243. 12th otr,und pres cnr,no finish
+244. Trailed,out cnr,titte,out,btld inr
+245. 4th 3w cvr,out wdr cnr,no finish
+246. Easd,5th otr to cnr,out,no danger
+247. 2nd otr,5th und rd cnr,no extra
+248. 2nd otr,3w 400,chal,led 200,strong
+249. Akw,slow,12th inr,imp wd,flew,misd
+250. Soon led,tkn on,hdd 200,tuff run
+251. Wd,kept easing,last 3w 600,big fin
+252. Soon led,tkld cnr,fght,caught late
+253. Hndy 5th 3w 800,4th 3w 600,tuff run

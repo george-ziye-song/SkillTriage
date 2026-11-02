@@ -1,0 +1,4 @@
+#!/bin/bash
+cd /remote-home/ziyesong/SkillTriage; until grep -q "P16_SQ_ENDPOINTS2_DONE" runs/logs/x16_sq_endpoints_loop.log 2>/dev/null; do sleep 300; done; sleep 30
+X=$PWD/runs/x14; PREFIX_FLAG=--enable-prefix-caching nohup venv/bin/python scripts_ours/x14_heldout.py --gpus 7 --kmax 8 --maxfail 100 --states x17pc_Bseg43_end=$X/evolve_Bseg43/skills/skill_v0012.md x17pc_Bseg44v2_end=$X/evolve_Bseg44v2/skills/skill_v0012.md x17pc_Bseg45v2_end=$X/evolve_Bseg45v2/skills/skill_v0012.md x17pc_B12_end=$X/evolve_B12/skills/skill_v0012.md x17pc_B2_end=$X/evolve_B2/skills/skill_v0012.md x17pc_B3_end=$X/evolve_B3/skills/skill_v0012.md --init-tag x17pc_init_d12 --marker X17_PC_AUDIT >> runs/logs/x17_pc_audit.log 2>&1 &
+sleep 3; echo "[$(date '+%m-%d %H:%M:%S')] pc 审计起(GPU 7)" >> runs/logs/x17_pc_audit_launch.log
